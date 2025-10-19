@@ -19,7 +19,7 @@ export const useMessages = (roomId: string) => {
           params: { limit: 50, offset: pageParam },
         }
       );
-      return response;
+      return response.data;
     },
     initialPageParam: 0,
     getNextPageParam: (lastPage, allPages) => {

@@ -133,13 +133,18 @@ export async function listChatRooms(
         .limit(1)
         .maybeSingle();
 
+      const sender = messages?.sender as unknown;
+      const senderNickname = Array.isArray(sender) && sender.length > 0
+        ? (sender[0] as { nickname: string }).nickname
+        : null;
+
       return {
         ...room,
         last_message_content: messages?.content || null,
         last_message_type: messages?.message_type || null,
         last_message_emoticon_id: messages?.emoticon_id || null,
         last_message_time: messages?.created_at || null,
-        last_message_sender: (messages?.sender as { nickname: string } | null)?.nickname || null,
+        last_message_sender: senderNickname,
       };
     })
   );

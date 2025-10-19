@@ -67,7 +67,7 @@ export const MessageList: React.FC<MessageListProps> = ({ roomId }) => {
 
       {/* 메시지 목록 */}
       {data.messages.map((message) => (
-        <MessageItem key={message.id} message={message} />
+        <MessageItem key={message.id} message={message} roomId={roomId} />
       ))}
     </div>
   );

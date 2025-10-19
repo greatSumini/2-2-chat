@@ -10,7 +10,7 @@ export const useChatRoom = (roomId: string) => {
     queryKey: queryKeys.chatRooms.detail(roomId),
     queryFn: async () => {
       const response = await apiClient.get<ChatRoom>(`/api/chat-rooms/${roomId}`);
-      return response;
+      return response.data;
     },
     staleTime: 1000 * 60 * 5, // 5분
     gcTime: 1000 * 60 * 10, // 10분

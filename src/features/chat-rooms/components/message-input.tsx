@@ -5,9 +5,11 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { useChatRoomContext } from '../context/chat-room-context';
+import { useSendMessage } from '@/features/messages/hooks/useSendMessage';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Smile, Send } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const textMessageSchema = z.object({
   content: z
@@ -25,6 +27,8 @@ type MessageInputProps = {
 
 export const MessageInput: React.FC<MessageInputProps> = ({ roomId }) => {
   const { state, dispatch } = useChatRoomContext();
+  const sendMessage = useSendMessage(roomId);
+  const { toast } = useToast();
 
   const form = useForm<TextMessageFormData>({
     resolver: zodResolver(textMessageSchema),
@@ -32,9 +36,22 @@ export const MessageInput: React.FC<MessageInputProps> = ({ roomId }) => {
   });
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    // TODO: Phase 2에서 구현
-    console.log('메시지 전송:', data);
-    form.reset();
+    try {
+      await sendMessage.mutateAsync({
+        message_type: 'text',
+        content: data.content,
+        reply_to_message_id: state.replyTarget?.id,
+      });
+
+      form.reset();
+      dispatch({ type: 'RESET_AFTER_SEND' });
+    } catch (error) {
+      toast({
+        title: '오류',
+        description: '메시지 전송에 실패했습니다.',
+        variant: 'destructive',
+      });
+    }
   });
 
   return (
