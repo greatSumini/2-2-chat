@@ -5,6 +5,7 @@ import { withSupabase } from "@/backend/middleware/supabase";
 import { registerExampleRoutes } from "@/features/example/backend/route";
 import { authRoutes } from "@/features/auth/backend/route";
 import { chatRoomRoutes } from "@/features/chat-rooms/backend/route";
+import { messageRoutes } from "@/features/messages/backend/route";
 import userRoutes from "@/features/users/backend/route";
 import type { AppEnv } from "@/backend/hono/context";
 
@@ -24,6 +25,7 @@ export const createHonoApp = () => {
   registerExampleRoutes(app);
   app.route("/", authRoutes);
   app.route("/", chatRoomRoutes);
+  app.route("/", messageRoutes);
   app.route("/api/users", userRoutes);
 
   app.notFound((c) => {
