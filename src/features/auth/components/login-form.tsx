@@ -9,7 +9,6 @@ import { useLogin } from '@/features/auth/hooks/useLogin';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
-import { extractApiErrorMessage } from '@/lib/remote/api-client';
 
 const LoginFormSchema = z.object({
   email: z.string().email('유효한 이메일 주소를 입력하세요.'),
@@ -37,7 +36,9 @@ export const LoginForm: React.FC = () => {
     login(data);
   };
 
-  const errorMessage = error ? extractApiErrorMessage(error) : null;
+  const errorMessage = error
+    ? error.message || '로그인에 실패했습니다.'
+    : null;
 
   return (
     <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
